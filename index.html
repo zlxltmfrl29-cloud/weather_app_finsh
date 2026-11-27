@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Weather</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <main class="weather" id="weatherApp">
+
+        <!-- 상단 타이틀 -->
+        <header class="header">
+            <div>
+                <p class="brand">DAILY WEATHER</p>
+                <h1>오늘의 날씨</h1>
+            </div>
+
+            <button id="refreshBtn" class="icon-button" aria-label="새로고침">
+                <i data-lucide="refresh-cw"></i>
+            </button>
+        </header>
+
+        <!-- 지역 검색 -->
+        <section class="search-area">
+            <div class="search-row">
+                <form id="searchForm" class="search-box">
+                    <i data-lucide="search"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="어느 지역이 궁금하세요?"
+                        aria-label="지역 검색"
+                        autocomplete="off"
+                    >
+                </form>
+
+                <button id="locationBtn" class="icon-button" aria-label="현재 위치">
+                    <i data-lucide="locate-fixed"></i>
+                </button>
+            </div>
+
+            <div id="searchResults" class="search-results" hidden></div>
+        </section>
+
+        <!-- 현재 날씨 -->
+        <section class="current-weather">
+
+            <div class="location">
+                <i data-lucide="map-pin"></i>
+                <h2 id="locationName">현재 위치 확인 중</h2>
+            </div>
+
+            <p id="todayDate" class="date"></p>
+
+            <div id="weatherIcon" class="weather-illustration"></div>
+
+            <p id="weatherState" class="weather-state">날씨 확인 중</p>
+
+            <h2 id="temperature" class="temperature">--°C</h2>
+
+            <div id="weatherMessage" class="weather-message">
+                오늘의 날씨를 불러오고 있어요.
+            </div>
+
+        </section>
+
+        <!-- 상세 날씨 정보 -->
+        <section class="details">
+
+            <div class="section-header">
+                <h2>오늘의 날씨 정보</h2>
+                <span id="status" role="status">불러오는 중</span>
+            </div>
+
+            <div class="weather-info">
+
+                <!-- 습도 -->
+                <article class="weather-card humidity">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="droplets"></i>
+                        </span>
+                        <p>습도</p>
+                    </div>
+                    <h3 id="humidity">--%</h3>
+                    <div class="gauge">
+                        <div id="humidityBar"></div>
+                    </div>
+                    <p class="card-description">공기 중 수분의 정도</p>
+                </article>
+
+                <!-- 강수량 -->
+                <article class="weather-card precipitation">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="cloud-rain"></i>
+                        </span>
+                        <p>강수량</p>
+                    </div>
+                    <h3 id="precipitation">-- mm</h3>
+                    <p class="card-description">현재 강수량</p>
+                </article>
+
+                <!-- 기압 -->
+                <article class="weather-card pressure">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="gauge"></i>
+                        </span>
+                        <p>기압</p>
+                    </div>
+                    <h3 id="pressure">-- hPa</h3>
+                    <p class="card-description">현재 대기압</p>
+                </article>
+
+                <!-- 적설량 -->
+                <article class="weather-card snow">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="snowflake"></i>
+                        </span>
+                        <p>적설량</p>
+                    </div>
+                    <h3 id="snowDepth">-- m</h3>
+                    <p class="card-description">쌓여 있는 눈의 깊이</p>
+                </article>
+
+                <!-- 가시거리 -->
+                <article class="weather-card visibility">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="eye"></i>
+                        </span>
+                        <p>가시거리</p>
+                    </div>
+                    <h3 id="visibility">-- km</h3>
+                    <p class="card-description">앞을 볼 수 있는 거리</p>
+                </article>
+
+                <!-- UV 지수 -->
+                <article class="weather-card uv">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="sun"></i>
+                        </span>
+                        <p>UV 지수</p>
+                    </div>
+                    <h3 id="uvIndex">--</h3>
+                    <div class="gauge">
+                        <div id="uvBar"></div>
+                    </div>
+                    <p id="uvDescription" class="card-description">
+                        자외선 정보
+                    </p>
+                </article>
+
+                <!-- 파도 높이 -->
+                <article class="weather-card wave full-width">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="waves"></i>
+                        </span>
+                        <p>파도 높이</p>
+                    </div>
+                    <h3 id="waveHeight">-- m</h3>
+                    <p class="card-description">해양 정보</p>
+
+                    <svg class="wave-art" viewBox="0 0 300 36"
+                         preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0 17 Q25 0 50 17 T100 17 T150 17 T200 17 T250 17 T300 17 V36 H0Z"
+                              fill="#E2F0FC"/>
+                        <path d="M0 25 Q25 9 50 25 T100 25 T150 25 T200 25 T250 25 T300 25 V36 H0Z"
+                              fill="#C2DFF5"/>
+                    </svg>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 하단 정보 -->
+        <footer>
+            <i data-lucide="cloud-sun"></i>
+            <p class="brand">DAILY WEATHER</p>
+            <p>Weather data by Open-Meteo</p>
+            <p>지역명 정보 · BigDataCloud</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
