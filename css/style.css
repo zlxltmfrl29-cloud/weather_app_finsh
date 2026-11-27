@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+
+/* =========================
+   1. 기본 설정
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: #F5F7FA;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   2. 전체 날씨 앱
+========================= */
+
+.weather {
+    --text-color: #365875;
+
+    --background: linear-gradient(
+        155deg,
+        #B9DFFF 0%,
+        #E2F2FF 45%,
+        #FFF3DF 100%
+    );
+
+    width: 100%;
+    max-width: 500px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 24px 20px;
+    background: var(--background);
+    color: var(--text-color);
+    border-radius: 32px;
+}
+
+
+/* =========================
+   3. 날씨별 배경 색상
+========================= */
+
+/* 맑음 */
+
+.weather[data-weather="clear"] {
+    --background: linear-gradient(
+        155deg,
+        #B9DFFF,
+        #E2F2FF,
+        #FFF3DF
+    );
+
+    --text-color: #365875;
+}
+
+/* 구름 조금 */
+
+.weather[data-weather="partly-cloudy"] {
+    --background: linear-gradient(
+        155deg,
+        #C7E3FA,
+        #EAF4FF,
+        #FFF5E8
+    );
+
+    --text-color: #426783;
+}
+
+/* 흐림 */
+
+.weather[data-weather="cloud"] {
+    --background: linear-gradient(
+        155deg,
+        #C0CDE2,
+        #E5EAF5,
+        #F4F0F8
+    );
+
+    --text-color: #53647F;
+}
+
+/* 비 */
+
+.weather[data-weather="rain"] {
+    --background: linear-gradient(
+        155deg,
+        #9EB9DC,
+        #D8E6F5,
+        #EAF0FC
+    );
+
+    --text-color: #3F5C80;
+}
+
+/* 눈 */
+
+.weather[data-weather="snow"] {
+    --background: linear-gradient(
+        155deg,
+        #C9D5F0,
+        #EAF1FF,
+        #FFFFFF
+    );
+
+    --text-color: #576D91;
+}
+
+/* 안개 */
+
+.weather[data-weather="fog"] {
+    --background: linear-gradient(
+        155deg,
+        #D4DDE5,
+        #E9EDF2,
+        #F8F9FC
+    );
+
+    --text-color: #637486;
+}
+
+/* 천둥과 번개 */
+
+.weather[data-weather="thunder"] {
+    --background: linear-gradient(
+        155deg,
+        #AAB8D5,
+        #D5DDF0,
+        #E9EDF8
+    );
+
+    --text-color: #465575;
+}
+
+
+/* =========================
+   4. 헤더
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.header h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+
+/* =========================
+   5. 아이콘 버튼
+========================= */
+
+.icon-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--text-color);
+
+    transition: 0.2s;
+}
+
+.icon-button svg {
+    width: 21px;
+    height: 21px;
+}
+
+.icon-button:hover {
+    background: #FFFFFF;
+}
+
+.icon-button:active {
+    transform: scale(0.93);
+}
+
+.icon-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* =========================
+   6. 지역 검색 영역
+========================= */
+
+.search-area {
+    position: relative;
+    margin-top: 24px;
+    z-index: 10;
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+}
+
+.search-box svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #7899B5;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #365875;
+}
+
+.search-box input::placeholder {
+    color: #8195AA;
+}
+
+
+/* =========================
+   7. 지역 검색 결과
+========================= */
+
+.search-results {
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+
+    padding: 10px;
+    background: #FFFFFF;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px
+        rgba(54, 88, 117, 0.12);
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    background: transparent;
+    border-radius: 12px;
+    text-align: left;
+    color: #365875;
+}
+
+.search-item:hover {
+    background: #EDF5FF;
+}
+
+.search-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #7899B5;
+}
+
+.search-item strong {
+    display: block;
+    font-size: 14px;
+}
+
+.search-item small {
+    display: block;
+    margin-top: 3px;
+    color: #8392A5;
+}
+
+.search-notice {
+    padding: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #8392A5;
+}
+
+
+/* =========================
+   8. 현재 날씨 영역
+========================= */
+
+.current-weather {
+    padding: 32px 0;
+    text-align: center;
+}
+
+.location {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.location svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.location h2 {
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.date {
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+
+/* =========================
+   9. 날씨 일러스트
+========================= */
+
+.weather-illustration {
+    width: 100%;
+    height: 190px;
+    margin: 10px auto 0;
+}
+
+.weather-illustration svg {
+    width: 100%;
+    height: 100%;
+}
+
+.weather-state {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.temperature {
+    margin: 2px 0 14px;
+    font-size: 64px;
+    font-weight: 600;
+    letter-spacing: -3px;
+}
+
+.weather-message {
+    display: inline-block;
+    max-width: 100%;
+    padding: 12px 18px;
+
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 24px;
+
+    font-size: 13px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+
+/* =========================
+   10. 날씨 정보 제목
+========================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.section-header span {
+    font-size: 11px;
+    text-align: right;
+    opacity: 0.8;
+}
+
+
+/* =========================
+   11. 날씨 정보 카드
+========================= */
+
+.weather-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.weather-card {
+    min-width: 0;
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
+
+    box-shadow: 0 5px 15px
+        rgba(54, 88, 117, 0.04);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.card-title p {
+    font-size: 13px;
+    color: #718399;
+}
+
+
+/* =========================
+   12. 날씨 정보 아이콘
+   ★ 그라데이션 적용
+========================= */
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background: var(--icon-gradient);
+    color: var(--icon-color);
+}
+
+.card-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.weather-card h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+    overflow-wrap: anywhere;
+}
+
+.card-description {
+    margin-top: 9px;
+    font-size: 11px;
+    color: #8392A5;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   13. 습도 아이콘
+========================= */
+
+.humidity {
+    --icon-bg: #E6F2FF;
+    --icon-color: #3889CC;
+    --gauge-color: #74A9D7;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #F0F8FF,
+        #B5D8F8
+    );
+}
+
+
+/* =========================
+   14. 강수량 아이콘
+========================= */
+
+.precipitation {
+    --icon-bg: #EEEDFC;
+    --icon-color: #7275C6;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #F5F2FF,
+        #CBC9F1
+    );
+}
+
+
+/* =========================
+   15. 기압 아이콘
+========================= */
+
+.pressure {
+    --icon-bg: #F0EBFA;
+    --icon-color: #8866BF;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #F8F1FF,
+        #D7C2F0
+    );
+}
+
+
+/* =========================
+   16. 적설량 아이콘
+========================= */
+
+.snow {
+    --icon-bg: #E9F5FF;
+    --icon-color: #429AC7;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #F0FAFF,
+        #B9DFF3
+    );
+}
+
+
+/* =========================
+   17. 가시거리 아이콘
+========================= */
+
+.visibility {
+    --icon-bg: #E6F6F0;
+    --icon-color: #389C83;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #EFFBF5,
+        #AFE1CF
+    );
+}
+
+
+/* =========================
+   18. UV 지수 아이콘
+========================= */
+
+.uv {
+    --icon-bg: #FFF3DA;
+    --icon-color: #D69A28;
+    --gauge-color: #D8AB57;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #FFF8E8,
+        #FFDB91
+    );
+}
+
+
+/* =========================
+   19. 파도 높이 아이콘
+========================= */
+
+.wave {
+    --icon-bg: #E8F4FF;
+    --icon-color: #3F91C9;
+
+    --icon-gradient: linear-gradient(
+        145deg,
+        #F0F8FF,
+        #B6D9F5
+    );
+}
+
+
+/* =========================
+   20. 습도 및 UV 게이지
+   기존 색상 유지
+========================= */
+
+.gauge {
+    height: 5px;
+    margin-top: 12px;
+    background: var(--icon-bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gauge div {
+    width: 0;
+    height: 100%;
+    background: var(--gauge-color, var(--icon-color));
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+
+/* =========================
+   21. 파도 높이 카드
+========================= */
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.wave-art {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 14px;
+    border-radius: 0 0 10px 10px;
+}
+
+
+/* =========================
+   22. 푸터
+========================= */
+
+footer {
+    padding: 30px 0 10px;
+    text-align: center;
+}
+
+footer svg {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 10px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+
+/* =========================
+   23. 새로고침 애니메이션
+========================= */
+
+.refreshing svg {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================
+   24. 작은 모바일 화면
+========================= */
+
+@media (max-width: 360px) {
+
+    .weather {
+        padding: 20px 16px;
+    }
+
+    .weather-card {
+        padding: 12px;
+    }
+
+    .weather-card h3 {
+        font-size: 20px;
+    }
+
+    .temperature {
+        font-size: 56px;
+    }
+
+}
