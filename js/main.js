@@ -1,6 +1,4 @@
-// =========================
 // 1. 기본 설정
-// =========================
 
 if (window.lucide) {
     lucide.createIcons();
@@ -16,12 +14,9 @@ let requestVersion = 0;
 let searchController;
 
 
-// =========================
 // 2. 국내 지역 검색어 설정
-// =========================
 
 const koreanCities = {
-
     '서울': 'Seoul',
     '부산': 'Busan',
     '광주': 'Gwangju',
@@ -99,13 +94,10 @@ const koreanCities = {
     '통영': 'Tongyeong',
     '밀양': 'Miryang',
     '사천': 'Sacheon'
-
 };
 
 
-// =========================
 // 3. 날씨별 안내 문구
-// =========================
 
 const weatherThemes = {
 
@@ -147,9 +139,7 @@ const weatherThemes = {
 };
 
 
-// =========================
 // 4. 밤 날씨 안내 문구
-// =========================
 
 const nightMessages = {
 
@@ -177,9 +167,7 @@ const nightMessages = {
 };
 
 
-// =========================
-// 5. 날씨 애니메이션 스타일
-// =========================
+// 5. 기존 날씨 애니메이션
 
 function addWeatherAnimationStyles() {
 
@@ -190,8 +178,6 @@ function addWeatherAnimationStyles() {
     style.id = 'weatherAnimationStyles';
 
     style.textContent = `
-
-        /* 밤 배경 */
 
         #weatherApp[data-night="true"] {
 
@@ -214,251 +200,139 @@ function addWeatherAnimationStyles() {
 
         }
 
-
-        /* 해와 달이 둥실둥실 */
-
         .weather-float {
-
-            animation:
-                weatherFloat 3.5s ease-in-out infinite;
-
+            animation: weatherFloat 3.5s ease-in-out infinite;
         }
-
-
-        /* 햇살 회전 */
 
         .weather-sun-spin {
-
             transform-box: view-box;
-
             transform-origin: 138.5px 78px;
-
-            animation:
-                weatherSunSpin 22s linear infinite;
-
+            animation: weatherSunSpin 22s linear infinite;
         }
-
-
-        /* 구름 좌우 이동 */
 
         .weather-drift {
-
-            animation:
-                weatherDrift 5s ease-in-out infinite;
-
+            animation: weatherDrift 5s ease-in-out infinite;
         }
-
-
-        /* 비 내리기 */
 
         .weather-rain {
-
-            animation:
-                weatherRain 1.2s linear infinite;
-
+            animation: weatherRain 1.2s linear infinite;
         }
-
-
-        /* 눈 내리기 */
 
         .weather-snow {
-
-            animation:
-                weatherSnow 3s linear infinite;
-
+            animation: weatherSnow 3s linear infinite;
         }
-
-
-        /* 별 반짝이기 */
 
         .weather-star {
-
-            animation:
-                weatherTwinkle 1.8s ease-in-out infinite alternate;
-
+            animation: weatherTwinkle 1.8s ease-in-out infinite alternate;
         }
-
-
-        /* 안개 이동 */
 
         .weather-fog {
-
-            animation:
-                weatherDrift 4s ease-in-out infinite;
-
+            animation: weatherDrift 4s ease-in-out infinite;
         }
-
-
-        /* 번개 효과 */
 
         .weather-lightning {
-
-            animation:
-                weatherLightning 6s ease-in-out infinite;
-
+            animation: weatherLightning 6s ease-in-out infinite;
         }
-
-
-        /* 해와 달 움직임 */
 
         @keyframes weatherFloat {
 
             0%, 100% {
-
                 transform: translateY(0);
-
             }
 
             50% {
-
                 transform: translateY(-7px);
-
             }
 
         }
-
-
-        /* 햇살 회전 */
 
         @keyframes weatherSunSpin {
 
             from {
-
                 transform: rotate(0deg);
-
             }
 
             to {
-
                 transform: rotate(360deg);
-
             }
 
         }
-
-
-        /* 구름 움직임 */
 
         @keyframes weatherDrift {
 
             0%, 100% {
-
                 transform: translateX(0);
-
             }
 
             50% {
-
                 transform: translateX(12px);
-
             }
 
         }
-
-
-        /* 빗방울 움직임 */
 
         @keyframes weatherRain {
 
             0% {
-
                 transform: translateY(-12px);
-
                 opacity: 0;
-
             }
 
             25% {
-
                 opacity: 1;
-
             }
 
             100% {
-
                 transform: translateY(35px);
-
                 opacity: 0;
-
             }
 
         }
-
-
-        /* 눈송이 움직임 */
 
         @keyframes weatherSnow {
 
             0% {
-
                 transform: translate(0, -10px);
-
                 opacity: 0;
-
             }
 
             25% {
-
                 opacity: 1;
-
             }
 
             65% {
-
                 transform: translate(9px, 23px);
-
             }
 
             100% {
-
                 transform: translate(-4px, 48px);
-
                 opacity: 0;
-
             }
 
         }
-
-
-        /* 별 반짝임 */
 
         @keyframes weatherTwinkle {
 
             from {
-
                 opacity: 0.25;
-
             }
 
             to {
-
                 opacity: 1;
-
             }
 
         }
-
-
-        /* 번개 밝기 변화 */
 
         @keyframes weatherLightning {
 
             0%, 35%, 41%, 100% {
-
                 opacity: 0.2;
-
             }
 
             38%, 44%, 70% {
-
                 opacity: 1;
-
             }
 
         }
-
-
-        /* 움직임 감소 설정을 사용하는 경우 */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -484,9 +358,7 @@ function addWeatherAnimationStyles() {
 }
 
 
-// =========================
 // 6. API 요청 함수
-// =========================
 
 async function requestData(url, options = {}) {
 
@@ -505,18 +377,14 @@ async function requestData(url, options = {}) {
 }
 
 
-// =========================
 // 7. 날짜 표시
-// =========================
 
 function updateDate(timezone) {
 
     const options = {
 
         month: 'long',
-
         day: 'numeric',
-
         weekday: 'long'
 
     };
@@ -534,9 +402,7 @@ function updateDate(timezone) {
 }
 
 
-// =========================
 // 8. 로딩 상태
-// =========================
 
 function setLoading(isLoading) {
 
@@ -550,9 +416,7 @@ function setLoading(isLoading) {
 }
 
 
-// =========================
 // 9. 현재 위치 가져오기
-// =========================
 
 function getLocation() {
 
@@ -560,9 +424,14 @@ function getLocation() {
 
     setLoading(true);
 
+    clearWeather();
+
     $('status').textContent = '위치 확인 중';
 
     $('locationName').textContent = '현재 위치 확인 중';
+
+    $('weatherMessage').textContent =
+        '오늘의 날씨를 불러오고 있어요.';
 
     $('searchInput').value = '';
 
@@ -572,9 +441,14 @@ function getLocation() {
 
     if (!navigator.geolocation) {
 
+        selectedLocation = null;
+
         $('locationName').textContent = '위치 확인 불가';
 
         $('status').textContent = '지역을 검색해 주세요';
+
+        $('weatherMessage').textContent =
+            '원하는 지역을 검색해 주세요.';
 
         setLoading(false);
 
@@ -595,11 +469,8 @@ function getLocation() {
             selectedLocation = {
 
                 lat: lat,
-
                 lng: lng,
-
                 name: '현재 위치',
-
                 isCurrent: true
 
             };
@@ -642,9 +513,7 @@ function getLocation() {
         {
 
             enableHighAccuracy: true,
-
             maximumAge: 0,
-
             timeout: 20000
 
         }
@@ -654,9 +523,7 @@ function getLocation() {
 }
 
 
-// =========================
 // 10. 현재 위치 지역명
-// =========================
 
 async function getLocationName(lat, lng) {
 
@@ -670,7 +537,6 @@ async function getLocationName(lat, lng) {
         const names = [
 
             data.city || data.principalSubdivision,
-
             data.locality
 
         ].filter(Boolean);
@@ -688,9 +554,39 @@ async function getLocationName(lat, lng) {
 }
 
 
-// =========================
-// 11. 실제 날씨 데이터 요청
-// =========================
+// 11. 두 위치 사이의 거리 계산
+
+function distanceKm(lat1, lng1, lat2, lng2) {
+
+    if (![lat1, lng1, lat2, lng2].every(Number.isFinite)) {
+
+        return null;
+
+    }
+
+    const radius = 6371;
+
+    const toRad = (value) => value * Math.PI / 180;
+
+    const dLat = toRad(lat2 - lat1);
+
+    const dLng = toRad(lng2 - lng1);
+
+    const a =
+
+        Math.sin(dLat / 2) ** 2 +
+
+        Math.cos(toRad(lat1)) *
+        Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) ** 2;
+
+    return radius * 2 *
+        Math.asin(Math.sqrt(Math.min(1, a)));
+
+}
+
+
+// 12. 실제 날씨 데이터 요청
 
 async function getWeather(lat, lng, version) {
 
@@ -706,39 +602,38 @@ async function getWeather(lat, lng, version) {
     const params = [
 
         'temperature_2m',
-
         'relative_humidity_2m',
-
         'precipitation',
-
         'surface_pressure',
-
         'snow_depth',
-
         'visibility',
-
         'uv_index',
-
         'weather_code',
-
-        'is_day'
+        'is_day',
+        'wind_speed_10m',
+        'apparent_temperature'
 
     ].join(',');
 
     const weatherUrl =
-        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=${params}&timezone=auto`;
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=${params}&wind_speed_unit=ms&timezone=auto`;
 
     const marineUrl =
-        `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lng}&current=wave_height&timezone=auto`;
+        `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lng}&current=wave_height&cell_selection=sea&timezone=auto`;
+
+    const airUrl =
+        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=pm10,pm2_5&timezone=auto`;
 
     try {
 
-        const [weatherResult, marineResult] =
+        const [weatherResult, marineResult, airResult] =
             await Promise.allSettled([
 
                 requestData(weatherUrl),
 
-                requestData(marineUrl)
+                requestData(marineUrl),
+
+                requestData(airUrl)
 
             ]);
 
@@ -747,6 +642,35 @@ async function getWeather(lat, lng, version) {
         const weather = weatherResult.value?.current;
 
         const marine = marineResult.value?.current;
+
+        const air = airResult.value?.current;
+
+
+        // 해양 데이터 격자까지의 거리 확인
+
+        const marineGrid = marineResult.value;
+
+        const seaDistance = distanceKm(
+
+            lat,
+            lng,
+            marineGrid?.latitude,
+            marineGrid?.longitude
+
+        );
+
+
+        // 약 10km 이내의 해양 데이터가 있는 경우
+        // 해안 인접 지역으로 근사 판단
+
+        const nearSea =
+
+            seaDistance !== null &&
+
+            seaDistance <= 10 &&
+
+            Number.isFinite(marine?.wave_height);
+
 
         weatherData = {
 
@@ -768,9 +692,25 @@ async function getWeather(lat, lng, version) {
 
             weatherCode: weather?.weather_code ?? null,
 
-            isDay: weather?.is_day ?? null
+            isDay: weather?.is_day ?? null,
+
+            windSpeed: weather?.wind_speed_10m ?? null,
+
+            apparentTemperature:
+                weather?.apparent_temperature ?? null,
+
+            pm10: air?.pm10 ?? null,
+
+            pm25: air?.pm2_5 ?? null,
+
+            nearSea: nearSea,
+
+            seaDistance: seaDistance
 
         };
+
+
+        // 콘솔에서 데이터 확인
 
         console.log('현재 선택 지역의 날씨 데이터');
 
@@ -792,14 +732,27 @@ async function getWeather(lat, lng, version) {
 
             '파도 높이 (m)': weatherData.waveHeight,
 
+            '바람 속도 (m/s)': weatherData.windSpeed,
+
+            '체감온도 (°C)': weatherData.apparentTemperature,
+
+            '미세먼지 PM10': weatherData.pm10,
+
+            '초미세먼지 PM2.5': weatherData.pm25,
+
+            '해양 격자 거리 (km)': weatherData.seaDistance,
+
+            '지역 분류': nearSea
+                ? '해안 인접 지역'
+                : '대기질 표시 지역',
+
             '날씨 코드': weatherData.weatherCode,
 
-            '낮 / 밤':
-                weatherData.isDay === 1
-                    ? '낮'
-                    : weatherData.isDay === 0
-                        ? '밤'
-                        : '확인 불가'
+            '낮 / 밤': weatherData.isDay === 1
+                ? '낮'
+                : weatherData.isDay === 0
+                    ? '밤'
+                    : '확인 불가'
 
         });
 
@@ -823,20 +776,44 @@ async function getWeather(lat, lng, version) {
 
         }
 
+        if (airResult.status === 'rejected') {
+
+            console.error(
+                '대기질 정보 요청 실패:',
+                airResult.reason
+            );
+
+        }
+
+
+        // 화면 업데이트
+
         updateWeatherUI();
 
         updateWeatherTheme(
+
             weatherData.weatherCode,
+
             weatherData.isDay
+
         );
 
         updateDate(weatherResult.value?.timezone);
 
-        if (weather && marine) {
+        if (
+
+            weather &&
+
+            (nearSea || (
+                Number.isFinite(weatherData.pm10) &&
+                Number.isFinite(weatherData.pm25)
+            ))
+
+        ) {
 
             $('status').textContent = '최신 날씨 정보';
 
-        } else if (weather || marine) {
+        } else if (weather || marine || air) {
 
             $('status').textContent = '일부 정보 확인 불가';
 
@@ -867,15 +844,16 @@ async function getWeather(lat, lng, version) {
 }
 
 
-// =========================
-// 12. 화면에 데이터 표시
-// =========================
+// 13. 화면에 데이터 표시
 
 function displayData(id, value, unit = '') {
 
     $(id).textContent =
-        value === null || value === undefined
+
+        !Number.isFinite(value)
+
             ? '데이터 없음'
+
             : value + unit;
 
 }
@@ -900,25 +878,54 @@ function clearWeather() {
 
 function updateWeatherUI() {
 
-    displayData('temperature', weatherData.temperature, '°C');
+    displayData(
+        'temperature',
+        weatherData.temperature,
+        '°C'
+    );
 
-    displayData('humidity', weatherData.humidity, '%');
+    displayData(
+        'humidity',
+        weatherData.humidity,
+        '%'
+    );
 
-    displayData('precipitation', weatherData.precipitation, ' mm');
+    displayData(
+        'precipitation',
+        weatherData.precipitation,
+        ' mm'
+    );
 
-    displayData('pressure', weatherData.pressure, ' hPa');
+    displayData(
+        'pressure',
+        weatherData.pressure,
+        ' hPa'
+    );
 
-    displayData('snowDepth', weatherData.snowDepth, ' m');
+    displayData(
+        'snowDepth',
+        weatherData.snowDepth,
+        ' m'
+    );
 
-    displayData('uvIndex', weatherData.uvIndex);
+    displayData(
+        'uvIndex',
+        weatherData.uvIndex
+    );
 
-    displayData('waveHeight', weatherData.waveHeight, ' m');
+    displayData(
+        'waveHeight',
+        weatherData.waveHeight,
+        ' m'
+    );
 
 
     // 가시거리 m → km 변환
 
     const visibilityKm = weatherData.visibility == null
+
         ? null
+
         : Number((weatherData.visibility / 1000).toFixed(1));
 
     displayData('visibility', visibilityKm, ' km');
@@ -929,6 +936,7 @@ function updateWeatherUI() {
     const humidity = weatherData.humidity ?? 0;
 
     $('humidityBar').style.width =
+
         Math.max(0, Math.min(humidity, 100)) + '%';
 
 
@@ -937,7 +945,11 @@ function updateWeatherUI() {
     const uv = weatherData.uvIndex;
 
     $('uvBar').style.width =
-        Math.max(0, Math.min((uv ?? 0) / 11 * 100, 100)) + '%';
+
+        Math.max(
+            0,
+            Math.min((uv ?? 0) / 11 * 100, 100)
+        ) + '%';
 
     let uvText = '데이터 없음';
 
@@ -969,12 +981,708 @@ function updateWeatherUI() {
 
     $('uvDescription').textContent = uvText;
 
+
+    // 추가 기능 업데이트
+
+    updateRegionalCards();
+
+    updateWindSpeed();
+
+    updateApparentTemperature();
+
+    updateOutfit();
+
+    updateOutdoorAdvice();
+
 }
 
 
-// =========================
-// 13. 날씨 코드 분류
-// =========================
+// 14. 내륙 및 해안 카드 자동 전환
+
+function updateRegionalCards() {
+
+    const nearSea = weatherData.nearSea === true;
+
+    $('waveCard').hidden = !nearSea;
+
+    $('dustCard').hidden = nearSea;
+
+    $('fineDustCard').hidden = nearSea;
+
+    displayData('pm10', weatherData.pm10);
+
+    displayData('pm25', weatherData.pm25);
+
+    updateDustLevel(
+
+        'pm10Description',
+
+        weatherData.pm10,
+
+        [30, 80, 150]
+
+    );
+
+    updateDustLevel(
+
+        'pm25Description',
+
+        weatherData.pm25,
+
+        [15, 35, 75]
+
+    );
+
+}
+
+
+// 15. 미세먼지 농도 분류
+
+function updateDustLevel(id, value, limits) {
+
+    const element = $(id);
+
+    element.className = 'card-description';
+
+    if (!Number.isFinite(value)) {
+
+        element.textContent = '데이터 없음';
+
+        return;
+
+    }
+
+    if (value <= limits[0]) {
+
+        element.textContent = '좋음 · 공기가 깨끗해요.';
+
+        element.classList.add('dust-good');
+
+    } else if (value <= limits[1]) {
+
+        element.textContent = '보통 · 무난한 수준이에요.';
+
+        element.classList.add('dust-normal');
+
+    } else if (value <= limits[2]) {
+
+        element.textContent = '나쁨 · 외출 시 주의해요.';
+
+        element.classList.add('dust-bad');
+
+    } else {
+
+        element.textContent = '매우 나쁨 · 야외 활동을 줄여요.';
+
+        element.classList.add('dust-very-bad');
+
+    }
+
+}
+
+
+// 16. 바람 속도 안내
+
+function updateWindSpeed() {
+
+    const wind = weatherData.windSpeed;
+
+    displayData('windSpeed', wind, ' m/s');
+
+    let message = '바람 정보를 확인하지 못했어요.';
+
+    if (Number.isFinite(wind)) {
+
+        if (wind < 0.5) {
+
+            message = '바람이 거의 불지 않아요.';
+
+        } else if (wind < 3.5) {
+
+            message = '부드러운 바람이 불어요.';
+
+        } else if (wind < 5.5) {
+
+            message = '바람이 조금 느껴져요.';
+
+        } else if (wind < 8) {
+
+            message = '바람이 다소 강하게 불어요.';
+
+        } else if (wind < 14) {
+
+            message = '강한 바람이 불어요.';
+
+        } else {
+
+            message = '매우 강한 바람에 주의해요.';
+
+        }
+
+    }
+
+    $('windDescription').textContent = message;
+
+}
+
+
+// 17. 체감온도 안내
+
+function updateApparentTemperature() {
+
+    const actual = weatherData.temperature;
+
+    const feelsLike = weatherData.apparentTemperature;
+
+    displayData(
+
+        'apparentTemperature',
+
+        feelsLike,
+
+        '°C'
+
+    );
+
+    let message = '체감온도를 확인하지 못했어요.';
+
+    if (Number.isFinite(feelsLike)) {
+
+        message = '실제로 느껴지는 온도예요.';
+
+        if (Number.isFinite(actual)) {
+
+            const difference = feelsLike - actual;
+
+            if (difference <= -2) {
+
+                message = '실제 기온보다 춥게 느껴져요.';
+
+            } else if (difference >= 2) {
+
+                message = '실제 기온보다 덥게 느껴져요.';
+
+            } else {
+
+                message = '실제 기온과 비슷하게 느껴져요.';
+
+            }
+
+        }
+
+    }
+
+    $('feelsLikeDescription').textContent = message;
+
+}
+
+
+// 18. 체감온도별 추천 옷차림
+
+function updateOutfit() {
+
+    const temp = weatherData.apparentTemperature;
+
+    const outfits = [
+
+        {
+
+            min: 28,
+
+            feeling: '매우 더워요',
+
+            clothes: '민소매, 반팔, 반바지',
+
+            message: '가볍고 시원하게 입고 수분을 충분히 섭취해요.',
+
+            icon: 'sun'
+
+        },
+
+        {
+
+            min: 23,
+
+            feeling: '조금 더워요',
+
+            clothes: '반팔, 얇은 셔츠, 반바지',
+
+            message: '통풍이 잘되는 가벼운 옷을 추천해요.',
+
+            icon: 'sun'
+
+        },
+
+        {
+
+            min: 17,
+
+            feeling: '적당하고 포근해요',
+
+            clothes: '긴팔, 얇은 가디건, 청바지',
+
+            message: '기온에 맞춰 가볍게 입어도 좋겠어요.',
+
+            icon: 'cloud-sun'
+
+        },
+
+        {
+
+            min: 12,
+
+            feeling: '조금 쌀쌀해요',
+
+            clothes: '자켓, 가디건, 긴바지',
+
+            message: '가벼운 겉옷을 하나 챙겨 나가요.',
+
+            icon: 'wind'
+
+        },
+
+        {
+
+            min: 5,
+
+            feeling: '쌀쌀한 날씨예요',
+
+            clothes: '코트, 니트, 기모 바지',
+
+            message: '따뜻한 겉옷을 챙겨 나가면 좋겠어요.',
+
+            icon: 'thermometer'
+
+        },
+
+        {
+
+            min: -Infinity,
+
+            feeling: '추운 날씨예요',
+
+            clothes: '패딩, 목도리, 장갑',
+
+            message: '찬 바람에 체온이 떨어지지 않도록 따뜻하게 입어요.',
+
+            icon: 'snowflake'
+
+        }
+
+    ];
+
+    const outfit = Number.isFinite(temp)
+
+        ? outfits.find(item => temp >= item.min)
+
+        : null;
+
+    if (!outfit) {
+
+        $('outfitFeeling').textContent = '체감온도 확인 불가';
+
+        $('outfitClothes').textContent = '추천 옷차림 정보 없음';
+
+        $('outfitMessage').textContent =
+            '날씨 정보를 확인한 후 다시 알려드릴게요.';
+
+        setOutfitIcon('cloud-sun');
+
+        return;
+
+    }
+
+    $('outfitFeeling').textContent =
+
+        `체감온도 ${temp}°C · ${outfit.feeling}`;
+
+    $('outfitClothes').textContent = outfit.clothes;
+
+    $('outfitMessage').textContent = outfit.message;
+
+    setOutfitIcon(outfit.icon);
+
+}
+
+
+function setOutfitIcon(iconName) {
+
+    const container =
+        document.querySelector('.outfit-icon:nth-child(2)');
+
+    const icon = document.createElement('i');
+
+    icon.id = 'outfitWeatherIcon';
+
+    icon.setAttribute('data-lucide', iconName);
+
+    container.replaceChildren(icon);
+
+    if (window.lucide) {
+
+        lucide.createIcons();
+
+    }
+
+}
+
+
+// 19. 맞춤형 외출 안내
+
+function updateOutdoorAdvice() {
+
+    const {
+
+        temperature,
+        apparentTemperature,
+        windSpeed,
+        humidity,
+        precipitation,
+        uvIndex,
+        pm10,
+        pm25,
+        weatherCode,
+        visibility,
+        nearSea,
+        waveHeight
+
+    } = weatherData;
+
+    const messages = [];
+
+    const type = getWeatherType(weatherCode);
+
+
+    // 천둥 및 번개
+
+    if (type === 'thunder') {
+
+        messages.push(
+            '천둥과 번개가 치는 날이에요. 야외 활동을 피하고 안전한 실내에 머물러요.'
+        );
+
+    }
+
+
+    // 체감온도 및 바람
+
+    if (
+
+        Number.isFinite(temperature) &&
+
+        Number.isFinite(apparentTemperature)
+
+    ) {
+
+        const difference =
+            apparentTemperature - temperature;
+
+        if (difference <= -2) {
+
+            if (
+
+                Number.isFinite(windSpeed) &&
+
+                windSpeed >= 3.5
+
+            ) {
+
+                messages.push(
+                    '바람 등의 영향으로 실제 기온보다 더 춥게 느껴질 수 있어요. 따뜻한 겉옷을 챙겨요.'
+                );
+
+            } else {
+
+                messages.push(
+                    '실제 기온보다 쌀쌀하게 느껴지는 날이에요. 체감온도에 맞춰 입어요.'
+                );
+
+            }
+
+        } else if (difference >= 2) {
+
+            messages.push(
+                '실제 기온보다 덥게 느껴질 수 있어요. 가벼운 옷차림을 추천해요.'
+            );
+
+        }
+
+    }
+
+
+    // 강한 바람
+
+    if (
+
+        Number.isFinite(windSpeed) &&
+
+        windSpeed >= 8
+
+    ) {
+
+        messages.push(
+            '바람이 강하게 불어요. 외출할 때 주변 시설물과 날아오는 물건에 주의해요.'
+        );
+
+    }
+
+
+    // 비
+
+    if (
+
+        type === 'rain' ||
+
+        type === 'thunder' ||
+
+        (
+            Number.isFinite(precipitation) &&
+            precipitation > 0 &&
+            type !== 'snow'
+        )
+
+    ) {
+
+        messages.push(
+            '비가 내리거나 강수량이 확인되는 날이에요. 우산을 챙겨요.'
+        );
+
+    }
+
+
+    // 눈
+
+    if (type === 'snow') {
+
+        messages.push(
+            '눈이 내리고 있어요. 미끄러운 길을 조심하고 따뜻하게 입어요.'
+        );
+
+    }
+
+
+    // 안개 및 가시거리
+
+    if (
+
+        type === 'fog' ||
+
+        (
+            Number.isFinite(visibility) &&
+            visibility < 1000
+        )
+
+    ) {
+
+        messages.push(
+            '앞이 잘 보이지 않을 수 있어요. 운전할 때 속도를 줄이고 조심해요.'
+        );
+
+    }
+
+
+    // 습도와 더위
+
+    if (
+
+        Number.isFinite(temperature) &&
+
+        Number.isFinite(humidity) &&
+
+        temperature >= 25 &&
+
+        humidity >= 70
+
+    ) {
+
+        messages.push(
+            '기온과 습도가 높아 덥고 답답하게 느껴질 수 있어요. 물을 자주 마셔요.'
+        );
+
+    }
+
+
+    // 매우 낮은 체감온도
+
+    if (
+
+        Number.isFinite(apparentTemperature) &&
+
+        apparentTemperature <= 0
+
+    ) {
+
+        messages.push(
+            '체감온도가 영하권이에요. 목도리와 장갑으로 체온을 지켜요.'
+        );
+
+    }
+
+
+    // 매우 높은 체감온도
+
+    if (
+
+        Number.isFinite(apparentTemperature) &&
+
+        apparentTemperature >= 33
+
+    ) {
+
+        messages.push(
+            '매우 덥게 느껴지는 날이에요. 무리한 야외 활동을 피하고 충분히 쉬어요.'
+        );
+
+    }
+
+
+    // 미세먼지 및 초미세먼지
+
+    if (
+
+        (Number.isFinite(pm10) && pm10 > 150) ||
+
+        (Number.isFinite(pm25) && pm25 > 75)
+
+    ) {
+
+        messages.push(
+            '미세먼지 농도가 매우 높아요. 야외 활동을 줄이고 필요하면 보건용 마스크를 착용해요.'
+        );
+
+    } else if (
+
+        (Number.isFinite(pm10) && pm10 > 80) ||
+
+        (Number.isFinite(pm25) && pm25 > 35)
+
+    ) {
+
+        messages.push(
+            '미세먼지가 나쁜 수준이에요. 외출할 때 보건용 마스크를 챙겨요.'
+        );
+
+    }
+
+
+    // 자외선
+
+    if (
+
+        Number.isFinite(uvIndex) &&
+
+        uvIndex >= 6
+
+    ) {
+
+        messages.push(
+            '자외선이 강한 날이에요. 선크림을 바르고 모자나 양산을 챙겨요.'
+        );
+
+    }
+
+
+    // 해안 지역
+
+    if (
+
+        nearSea &&
+
+        Number.isFinite(waveHeight) &&
+
+        waveHeight >= 2
+
+    ) {
+
+        messages.push(
+            '인근 해역의 파도가 높은 편이에요. 해안가 활동에 주의하고 해양 기상특보를 확인해요.'
+        );
+
+    }
+
+
+    // 산책하기 적당한 날씨
+
+    if (
+
+        messages.length === 0 &&
+
+        Number.isFinite(apparentTemperature) &&
+
+        apparentTemperature >= 17 &&
+
+        apparentTemperature < 23 &&
+
+        Number.isFinite(windSpeed) &&
+
+        windSpeed < 5 &&
+
+        precipitation === 0 &&
+
+        Number.isFinite(pm10) &&
+
+        pm10 <= 80 &&
+
+        Number.isFinite(pm25) &&
+
+        pm25 <= 35 &&
+
+        Number.isFinite(uvIndex) &&
+
+        uvIndex < 6 &&
+
+        ['clear', 'partly-cloudy', 'cloud'].includes(type)
+
+    ) {
+
+        messages.push(
+            '기온도 적당하고 바람도 부드러워요. 가볍게 산책하기 좋은 날이에요.'
+        );
+
+    }
+
+
+    // 특별한 안내가 없는 경우
+
+    if (messages.length === 0) {
+
+        if (Number.isFinite(apparentTemperature)) {
+
+            messages.push(
+                '오늘도 날씨에 맞는 옷차림으로 편안하고 행복한 하루 보내요.'
+            );
+
+        } else {
+
+            messages.push(
+                '날씨 정보를 확인한 후 외출 안내를 알려드릴게요.'
+            );
+
+        }
+
+    }
+
+
+    // 안내 문구 화면 출력
+
+    const container = $('outdoorAdvice');
+
+    container.replaceChildren();
+
+    messages.forEach(message => {
+
+        const paragraph = document.createElement('p');
+
+        paragraph.textContent = message;
+
+        container.appendChild(paragraph);
+
+    });
+
+}
+
+
+// 20. 날씨 코드 분류
 
 function getWeatherType(code) {
 
@@ -1019,9 +1727,7 @@ function getWeatherType(code) {
 }
 
 
-// =========================
-// 14. 날씨와 낮·밤 디자인 변경
-// =========================
+// 21. 날씨와 낮·밤 디자인 변경
 
 function updateWeatherTheme(code, isDay) {
 
@@ -1051,7 +1757,9 @@ function updateWeatherTheme(code, isDay) {
     $('weatherState').textContent = theme.name;
 
     $('weatherMessage').textContent = isNight
+
         ? nightMessages[type]
+
         : theme.message;
 
     $('weatherIcon').innerHTML =
@@ -1060,16 +1768,11 @@ function updateWeatherTheme(code, isDay) {
 }
 
 
-// =========================
-// 15. 폭신폭신한 날씨 일러스트
-// =========================
+// 22. 기존 폭신폭신한 날씨 일러스트
 
 function createWeatherIcon(type, isNight) {
 
     let artwork = '';
-
-
-    // 기존 무광 파스텔 그라데이션 유지
 
     const defs = `
 
@@ -1134,7 +1837,7 @@ function createWeatherIcon(type, isNight) {
     `;
 
 
-    // 기존 폭신폭신한 구름 모양 유지
+    // 기존 구름 모양
 
     function cloud(color = 'whiteCloud') {
 
@@ -1201,7 +1904,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // 기존 햇살 모양 유지
+    // 햇살
 
     const sunRays = Array.from(
 
@@ -1224,7 +1927,7 @@ function createWeatherIcon(type, isNight) {
     ).join('');
 
 
-    // 해의 움직임 및 햇살 회전
+    // 해의 움직임
 
     const sun = `
 
@@ -1249,7 +1952,7 @@ function createWeatherIcon(type, isNight) {
     `;
 
 
-    // 기존 초승달 모양 유지
+    // 초승달
 
     const moon = `
 
@@ -1268,7 +1971,7 @@ function createWeatherIcon(type, isNight) {
     `;
 
 
-    // 별마다 다른 시간에 반짝이기
+    // 별 반짝임
 
     const stars = [
 
@@ -1311,7 +2014,7 @@ function createWeatherIcon(type, isNight) {
     `;
 
 
-    // 서로 다른 속도로 움직이는 추가 구름
+    // 추가 구름
 
     const extraCloud = `
 
@@ -1353,9 +2056,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
-    // 맑음 / 구름 조금
-    // =========================
+    // 맑음 및 구름 조금
 
     if (type === 'clear' || type === 'partly-cloudy') {
 
@@ -1405,9 +2106,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
     // 흐림
-    // =========================
 
     else if (type === 'cloud') {
 
@@ -1422,9 +2121,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
     // 비 애니메이션
-    // =========================
 
     else if (type === 'rain') {
 
@@ -1465,9 +2162,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
     // 눈 애니메이션
-    // =========================
 
     else if (type === 'snow') {
 
@@ -1507,9 +2202,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
     // 안개 애니메이션
-    // =========================
 
     else if (type === 'fog') {
 
@@ -1535,9 +2228,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // =========================
     // 천둥과 번개 애니메이션
-    // =========================
 
     else if (type === 'thunder') {
 
@@ -1563,7 +2254,7 @@ function createWeatherIcon(type, isNight) {
     }
 
 
-    // 최종 SVG 이미지 출력
+    // 최종 SVG 이미지
 
     return `
 
@@ -1593,9 +2284,7 @@ function createWeatherIcon(type, isNight) {
 }
 
 
-// =========================
-// 16. 지역 검색어 정리
-// =========================
+// 23. 지역 검색어 정리
 
 function normalizeCityName(query) {
 
@@ -1612,9 +2301,7 @@ function normalizeCityName(query) {
 }
 
 
-// =========================
-// 17. 대한민국 지역 검색
-// =========================
+// 24. 대한민국 지역 검색
 
 async function searchCity(query, version) {
 
@@ -1682,7 +2369,9 @@ async function searchCity(query, version) {
         ) return;
 
         if (responses.every(
+
             result => result.status === 'rejected'
+
         )) {
 
             throw new Error('지역 검색 API 요청 실패');
@@ -1692,7 +2381,9 @@ async function searchCity(query, version) {
         let results = responses.flatMap(result => {
 
             return result.status === 'fulfilled'
+
                 ? result.value
+
                 : [];
 
         });
@@ -1857,9 +2548,7 @@ async function searchCity(query, version) {
 }
 
 
-// =========================
-// 18. 검색 안내 문구
-// =========================
+// 25. 검색 안내 문구
 
 function showSearchNotice(message) {
 
@@ -1887,9 +2576,7 @@ function closeSearch() {
 }
 
 
-// =========================
-// 19. 검색한 지역 선택
-// =========================
+// 26. 검색한 지역 선택
 
 function selectCity(city) {
 
@@ -1926,9 +2613,7 @@ function selectCity(city) {
 }
 
 
-// =========================
-// 20. 검색창 입력 이벤트
-// =========================
+// 27. 검색창 입력 이벤트
 
 $('searchInput').addEventListener('input', (event) => {
 
@@ -1953,9 +2638,7 @@ $('searchInput').addEventListener('input', (event) => {
 });
 
 
-// =========================
-// 21. 엔터 키 검색
-// =========================
+// 28. 엔터 키 검색
 
 $('searchForm').addEventListener('submit', (event) => {
 
@@ -1984,9 +2667,7 @@ $('searchForm').addEventListener('submit', (event) => {
 });
 
 
-// =========================
-// 22. 검색창 외부 클릭
-// =========================
+// 29. 검색창 외부 클릭
 
 document.addEventListener('click', (event) => {
 
@@ -1999,9 +2680,7 @@ document.addEventListener('click', (event) => {
 });
 
 
-// =========================
-// 23. 현재 위치 버튼
-// =========================
+// 30. 현재 위치 버튼
 
 $('locationBtn').addEventListener('click', () => {
 
@@ -2010,9 +2689,7 @@ $('locationBtn').addEventListener('click', () => {
 });
 
 
-// =========================
-// 24. 새로고침 버튼
-// =========================
+// 31. 새로고침 버튼
 
 $('refreshBtn').addEventListener('click', () => {
 
@@ -2039,9 +2716,7 @@ $('refreshBtn').addEventListener('click', () => {
 });
 
 
-// =========================
-// 25. 프로그램 실행
-// =========================
+// 32. 프로그램 실행
 
 addWeatherAnimationStyles();
 

@@ -69,6 +69,62 @@
 
         </section>
 
+        <!-- 추천 옷차림 -->
+        <section class="outfit-section">
+
+            <article class="weather-card outfit">
+
+                <div class="card-title">
+                    <span class="card-icon">
+                        <i data-lucide="shirt"></i>
+                    </span>
+                    <p>오늘의 추천 옷차림</p>
+                </div>
+
+                <p id="outfitFeeling" class="outfit-feeling">
+                    체감온도 확인 중
+                </p>
+
+                <div class="outfit-icons">
+                    <span class="outfit-icon">
+                        <i data-lucide="shirt"></i>
+                    </span>
+                    <span class="outfit-icon">
+                        <i id="outfitWeatherIcon" data-lucide="cloud-sun"></i>
+                    </span>
+                </div>
+
+                <p id="outfitClothes" class="outfit-clothes">
+                    옷차림 정보를 불러오고 있어요.
+                </p>
+
+                <p id="outfitMessage" class="outfit-message"></p>
+
+            </article>
+
+        </section>
+
+        <!-- 맞춤형 외출 안내 -->
+        <section class="advice-section">
+
+            <article class="weather-card advice">
+
+                <div class="card-title">
+                    <span class="card-icon">
+                        <i data-lucide="heart"></i>
+                    </span>
+                    <p>오늘의 외출 안내</p>
+                </div>
+
+                <div id="outdoorAdvice" class="outdoor-advice"
+                     aria-live="polite">
+                    날씨에 맞는 외출 정보를 확인하고 있어요.
+                </div>
+
+            </article>
+
+        </section>
+
         <!-- 상세 날씨 정보 -->
         <section class="details">
 
@@ -79,6 +135,42 @@
 
             <div class="weather-info">
 
+                <!-- 바람 속도 -->
+                <article class="weather-card wind">
+
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="wind"></i>
+                        </span>
+                        <p>바람 속도</p>
+                    </div>
+
+                    <h3 id="windSpeed">-- m/s</h3>
+
+                    <p id="windDescription" class="card-description">
+                        바람의 세기
+                    </p>
+
+                </article>
+
+                <!-- 체감온도 -->
+                <article class="weather-card feels-like">
+
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="thermometer"></i>
+                        </span>
+                        <p>체감온도</p>
+                    </div>
+
+                    <h3 id="apparentTemperature">--°C</h3>
+
+                    <p id="feelsLikeDescription" class="card-description">
+                        실제로 느껴지는 온도
+                    </p>
+
+                </article>
+
                 <!-- 습도 -->
                 <article class="weather-card humidity">
                     <div class="card-title">
@@ -87,10 +179,13 @@
                         </span>
                         <p>습도</p>
                     </div>
+
                     <h3 id="humidity">--%</h3>
+
                     <div class="gauge">
                         <div id="humidityBar"></div>
                     </div>
+
                     <p class="card-description">공기 중 수분의 정도</p>
                 </article>
 
@@ -102,7 +197,9 @@
                         </span>
                         <p>강수량</p>
                     </div>
+
                     <h3 id="precipitation">-- mm</h3>
+
                     <p class="card-description">현재 강수량</p>
                 </article>
 
@@ -114,7 +211,9 @@
                         </span>
                         <p>기압</p>
                     </div>
+
                     <h3 id="pressure">-- hPa</h3>
+
                     <p class="card-description">현재 대기압</p>
                 </article>
 
@@ -126,7 +225,9 @@
                         </span>
                         <p>적설량</p>
                     </div>
+
                     <h3 id="snowDepth">-- m</h3>
+
                     <p class="card-description">쌓여 있는 눈의 깊이</p>
                 </article>
 
@@ -138,7 +239,9 @@
                         </span>
                         <p>가시거리</p>
                     </div>
+
                     <h3 id="visibility">-- km</h3>
+
                     <p class="card-description">앞을 볼 수 있는 거리</p>
                 </article>
 
@@ -150,36 +253,85 @@
                         </span>
                         <p>UV 지수</p>
                     </div>
+
                     <h3 id="uvIndex">--</h3>
+
                     <div class="gauge">
                         <div id="uvBar"></div>
                     </div>
+
                     <p id="uvDescription" class="card-description">
                         자외선 정보
                     </p>
                 </article>
 
-                <!-- 파도 높이 -->
-                <article class="weather-card wave full-width">
+                <!-- 내륙 지역 미세먼지 -->
+                <article id="dustCard" class="weather-card dust" hidden>
+
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="cloud"></i>
+                        </span>
+                        <p>미세먼지</p>
+                    </div>
+
+                    <h3 id="pm10">--</h3>
+                    <p class="dust-unit">μg/m³</p>
+
+                    <p id="pm10Description" class="card-description">
+                        미세먼지 정보
+                    </p>
+
+                </article>
+
+                <!-- 내륙 지역 초미세먼지 -->
+                <article id="fineDustCard" class="weather-card fine-dust" hidden>
+
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i data-lucide="cloud-fog"></i>
+                        </span>
+                        <p>초미세먼지</p>
+                    </div>
+
+                    <h3 id="pm25">--</h3>
+                    <p class="dust-unit">μg/m³</p>
+
+                    <p id="pm25Description" class="card-description">
+                        초미세먼지 정보
+                    </p>
+
+                </article>
+
+                <!-- 해안 지역 파도 높이 -->
+                <article id="waveCard" class="weather-card wave full-width" hidden>
+
                     <div class="card-title">
                         <span class="card-icon">
                             <i data-lucide="waves"></i>
                         </span>
                         <p>파도 높이</p>
                     </div>
+
                     <h3 id="waveHeight">-- m</h3>
-                    <p class="card-description">해양 정보</p>
+
+                    <p class="card-description">인근 해역의 파도 높이</p>
 
                     <svg class="wave-art" viewBox="0 0 300 36"
                          preserveAspectRatio="none" aria-hidden="true">
+
                         <path d="M0 17 Q25 0 50 17 T100 17 T150 17 T200 17 T250 17 T300 17 V36 H0Z"
                               fill="#E2F0FC"/>
+
                         <path d="M0 25 Q25 9 50 25 T100 25 T150 25 T200 25 T250 25 T300 25 V36 H0Z"
                               fill="#C2DFF5"/>
+
                     </svg>
+
                 </article>
 
             </div>
+
         </section>
 
         <!-- 하단 정보 -->
@@ -187,6 +339,7 @@
             <i data-lucide="cloud-sun"></i>
             <p class="brand">DAILY WEATHER</p>
             <p>Weather data by Open-Meteo</p>
+            <p>Air quality data · Open-Meteo / CAMS</p>
             <p>지역명 정보 · BigDataCloud</p>
         </footer>
 
